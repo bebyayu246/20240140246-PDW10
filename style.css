@@ -1,0 +1,596 @@
+/* ==========================================================================
+   DESIGN SYSTEM: SAKURA BLOSSOM & PURE WHITE (PINK & WHITE THEME)
+   Created for Web Design & Development - UMY
+   ========================================================================== */
+
+/* Variables / Design Tokens */
+:root {
+    --bg-primary: #fff5f7; /* Soft pastel pinkish white */
+    --bg-secondary: #ffffff; /* Clean white */
+    --glass-bg: rgba(255, 255, 255, 0.88); /* Premium soft white glassy background */
+    --glass-border: rgba(255, 71, 126, 0.16); /* Gentle pink border */
+    --glass-highlight: rgba(255, 255, 255, 0.65);
+    
+    /* Pink Accent Palette */
+    --accent-neon: #ff477e; /* Vibrant Blossom Rose Pink */
+    --accent-glow: rgba(255, 71, 126, 0.2);
+    --accent-secondary: #ff85a2; /* Soft pastel pink */
+    --accent-sec-glow: rgba(255, 133, 162, 0.1);
+    
+    /* Text Palette (Optimized for high readability on light backgrounds) */
+    --text-primary: #2d3748; /* Dark charcoal slate */
+    --text-secondary: #4a5568; /* Slate grey */
+    --text-muted: #a0aec0; /* Soft grey */
+    
+    /* Utility */
+    --radius-lg: 24px;
+    --radius-md: 14px;
+    --radius-sm: 8px;
+    --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    --transition-fast: all 0.2s ease;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 40px 20px;
+}
+
+/* Aesthetic Minimal Dot Pattern Background (Replaces Starry Background) */
+.stars-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(var(--accent-secondary) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.15;
+    z-index: -2;
+}
+
+/* Glowing Ambient Rose Orbs */
+.glow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    filter: blur(120px);
+}
+
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.35;
+}
+
+#orb-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 133, 162, 0.3) 0%, transparent 70%);
+    top: -150px;
+    right: -100px;
+    animation: floatOrb1 20s ease-in-out infinite alternate;
+}
+
+#orb-2 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 71, 126, 0.18) 0%, transparent 70%);
+    bottom: -200px;
+    left: -150px;
+    animation: floatOrb2 25s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrb1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-80px, 80px) scale(1.1); }
+}
+
+@keyframes floatOrb2 {
+    0% { transform: translate(0, 0) scale(1.1); }
+    100% { transform: translate(100px, -60px) scale(0.9); }
+}
+
+/* Container Layout */
+.container {
+    width: 100%;
+    max-width: 580px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Premium Light Glassmorphism Card */
+.form-card, .summary-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(255, 71, 126, 0.05),
+                0 1px 3px rgba(0, 0, 0, 0.02),
+                inset 0 1px 0 var(--glass-highlight);
+    transition: var(--transition-smooth);
+}
+
+/* Card Header */
+.header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-neon) 100%);
+   
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+/* Form Controls & Groups */
+.input-group {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.input-group .section-label {
+    margin-bottom: 12px;
+}
+
+/* Input Wrapper & Inputs */
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.input-wrapper input[type="text"],
+.input-wrapper textarea,
+.input-wrapper input[type="date"] {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+.input-wrapper textarea {
+    resize: none;
+}
+
+/* Custom Input Focus Border Effect */
+.focus-border {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-secondary), var(--accent-neon));
+    transition: var(--transition-smooth);
+    transform: translateX(-50%);
+}
+
+.input-wrapper input:focus ~ .focus-border,
+.input-wrapper textarea:focus ~ .focus-border {
+    width: 100%;
+}
+
+.input-wrapper input:focus,
+.input-wrapper textarea:focus {
+    border-color: var(--accent-neon);
+    background: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 71, 126, 0.1);
+}
+
+/* Custom styling for standard date placeholder in light theme */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.3) sepia(0.8) saturate(5) hue-rotate(310deg);
+    cursor: pointer;
+    opacity: 0.8;
+    transition: var(--transition-fast);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Grid Layout for Side-by-Side inputs */
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 500px) {
+    .input-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* Custom Select Styling */
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select-wrapper select {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    padding-right: 40px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.select-wrapper select:focus {
+    border-color: var(--accent-neon);
+    background: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 71, 126, 0.1);
+}
+
+.select-wrapper select option {
+    background-color: #ffffff;
+    color: var(--text-primary);
+    padding: 10px;
+}
+
+.select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--text-muted);
+    pointer-events: none;
+    transition: var(--transition-fast);
+}
+
+.select-wrapper select:focus ~ .select-arrow {
+    border-top-color: var(--accent-neon);
+    transform: translateY(-50%) rotate(180deg);
+}
+
+/* Radio Button Cards Grid */
+.radio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 400px) {
+    .radio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.radio-card {
+    position: relative;
+    cursor: pointer;
+    display: block;
+}
+
+.radio-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.radio-content {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    transition: var(--transition-fast);
+}
+
+.radio-indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e0;
+    margin-right: 12px;
+    display: inline-block;
+    position: relative;
+    flex-shrink: 0;
+    transition: var(--transition-fast);
+}
+
+.radio-indicator::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-neon);
+    transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s;
+}
+
+.radio-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: var(--transition-fast);
+}
+
+/* Radio States */
+.radio-card:hover .radio-content {
+    background: #fffafb;
+    border-color: var(--accent-secondary);
+}
+
+.radio-card input[type="radio"]:checked ~ .radio-content {
+    background: rgba(255, 71, 126, 0.05);
+    border-color: var(--accent-neon);
+    box-shadow: 0 0 12px rgba(255, 71, 126, 0.08);
+}
+
+.radio-card input[type="radio"]:checked ~ .radio-content .radio-indicator {
+    border-color: var(--accent-neon);
+}
+
+.radio-card input[type="radio"]:checked ~ .radio-content .radio-indicator::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.radio-card input[type="radio"]:checked ~ .radio-content .radio-label {
+    color: var(--accent-neon);
+}
+
+/* Glowing Submit Button */
+.form-actions {
+    margin-top: 36px;
+}
+
+.btn-submit {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent-neon) 0%, #e03768 100%);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    outline: none;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(255, 71, 126, 0.2);
+}
+
+.btn-submit span {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e03768 0%, var(--accent-neon) 100%);
+    opacity: 0;
+    z-index: 1;
+    transition: var(--transition-smooth);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 71, 126, 0.35);
+}
+
+.btn-submit:hover .btn-glow {
+    opacity: 1;
+}
+
+.btn-submit:active {
+    transform: translateY(1px);
+    box-shadow: 0 5px 10px rgba(255, 71, 126, 0.2);
+}
+
+/* ==========================================================================
+   PREMIUM LIVE PREVIEW SUMMARY CARD
+   ========================================================================== */
+.summary-card {
+    margin-top: 30px;
+    display: none; /* Controlled via JS */
+    animation: slideUpFade 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+.summary-header h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent-neon);
+}
+
+.status-badge {
+    background: rgba(255, 71, 126, 0.08);
+    border: 1px solid var(--accent-neon);
+    color: var(--accent-neon);
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.summary-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px dashed #edf2f7;
+    padding-bottom: 12px;
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.summary-item .label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.summary-item .value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+.summary-footer {
+    margin-top: 24px;
+}
+
+.btn-secondary {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-secondary:hover {
+    background: #fff5f7;
+    color: var(--accent-neon);
+    border-color: var(--accent-secondary);
+}
+
+/* ==========================================================================
+   DOM CREATIVE EDITION STYLING
+   ========================================================================== */
+.creative-badge {
+    background: rgba(255, 71, 126, 0.06);
+    border: 1px solid var(--accent-neon);
+    color: var(--accent-neon);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(255, 71, 126, 0.08);
+    animation: pulsePink 2s infinite alternate;
+}
+
+@keyframes pulsePink {
+    0% { transform: scale(1); box-shadow: 0 0 8px rgba(255, 71, 126, 0.08); }
+    100% { transform: scale(1.03); box-shadow: 0 0 16px rgba(255, 71, 126, 0.2); }
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.char-counter {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: var(--transition-fast);
+}

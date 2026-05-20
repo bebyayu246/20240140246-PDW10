@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Peminatan - Praktikum 10 DOM</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="stars-bg"></div>
+    <div class="glow-container">
+        <div class="glow-orb" id="orb-1"></div>
+        <div class="glow-orb" id="orb-2"></div>
+    </div>
+    
+    <div class="container">
+        <!-- Form Pendaftaran -->
+        <div class="form-card" id="formCard">
+            <div class="header">
+                <span class="creative-badge">✨ DOM Creative Edition</span>
+                <h2>Pendaftaran Peminatan</h2>
+                <p class="subtitle">Silakan isi formulir di bawah ini dengan lengkap dan benar</p>
+            </div>
+            
+            <form id="peminatanForm" action="" onsubmit="return false;">
+                <!-- Nama -->
+                <div class="input-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <div class="input-wrapper">
+                        <input type="text" placeholder="Masukkan nama anda" id="nama" required autocomplete="off">
+                        <span class="focus-border"></span>
+                    </div>
+                </div>
+                
+                <!-- NIM -->
+                <div class="input-group">
+                    <label for="nim">NIM</label>
+                    <div class="input-wrapper">
+                        <input type="text" placeholder="Masukkan NIM anda" id="nim" required autocomplete="off">
+                        <span class="focus-border"></span>
+                    </div>
+                </div>
+                
+                <!-- Peminatan Radio Buttons -->
+                <div class="input-group">
+                    <label class="section-label">Peminatan Bidang</label>
+                    <div class="radio-grid">
+                        <label class="radio-card">
+                            <input type="radio" name="peminatan" id="programming" value="Programming" required>
+                            <span class="radio-content">
+                                <span class="radio-indicator"></span>
+                                <span class="radio-label">Programming</span>
+                            </span>
+                        </label>
+                        
+                        <label class="radio-card">
+                            <input type="radio" name="peminatan" id="desain" value="Desain">
+                            <span class="radio-content">
+                                <span class="radio-indicator"></span>
+                                <span class="radio-label">Desain</span>
+                            </span>
+                        </label>
+                        
+                        <label class="radio-card">
+                            <input type="radio" name="peminatan" id="jaringan" value="Jaringan">
+                            <span class="radio-content">
+                                <span class="radio-indicator"></span>
+                                <span class="radio-label">Jaringan</span>
+                            </span>
+                        </label>
+                        
+                        <label class="radio-card">
+                            <input type="radio" name="peminatan" id="data" value="Data">
+                            <span class="radio-content">
+                                <span class="radio-indicator"></span>
+                                <span class="radio-label">Data</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Alamat Textarea -->
+                <div class="input-group">
+                    <div class="label-row">
+                        <label for="alamat">Alamat Lengkap</label>
+                        <span class="char-counter" id="charCounter">0 / 150 Karakter</span>
+                    </div>
+                    <div class="input-wrapper">
+                        <textarea placeholder="Tulis alamat rumah lengkap mu disini..." id="alamat" rows="3" required maxlength="150"></textarea>
+                        <span class="focus-border"></span>
+                    </div>
+                </div>
+
+                <!-- Row for Angkatan and Tanggal (Responsive Side-by-Side) -->
+                <div class="input-row">
+                    <!-- Angkatan Select Dropdown -->
+                    <div class="input-group">
+                        <label for="angkatan">Pilih Angkatan</label>
+                        <div class="select-wrapper">
+                            <select id="angkatan" required>
+                                <option value="" disabled selected>Pilih angkatan...</option>
+                                <option value="2018">2018</option>
+                                <option value="2019">2019</option>
+                                <option value="2020">2020</option>
+                                <option value="2021">2021</option>
+                                <option value="2022">2022</option>
+                                <option value="2023">2023</option>
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+                            </select>
+                            <span class="select-arrow"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Tanggal Date Input -->
+                    <div class="input-group">
+                        <label for="tanggal">Tanggal Pendaftaran</label>
+                        <div class="input-wrapper">
+                            <input type="date" id="tanggal" required>
+                            <span class="focus-border"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Button -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit" onclick="kirimData()">
+                        <span>Kirim Pendaftaran</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Modern Summary Card (Premium DOM Manipulation Display) -->
+        <div class="summary-card" id="summaryCard">
+            <div class="summary-header">
+                <h3>Hasil Input Data (DOM Preview)</h3>
+                <span class="status-badge">Terkirim</span>
+            </div>
+            <div class="summary-body">
+                <div class="summary-item">
+                    <span class="label">Nama Lengkap</span>
+                    <span class="value" id="res-nama">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">NIM</span>
+                    <span class="value" id="res-nim">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Peminatan Bidang</span>
+                    <span class="value" id="res-peminatan">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Alamat Lengkap</span>
+                    <span class="value" id="res-alamat">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Angkatan</span>
+                    <span class="value" id="res-angkatan">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Tanggal Pendaftaran</span>
+                    <span class="value" id="res-tanggal">-</span>
+                </div>
+            </div>
+            <div class="summary-footer">
+                <button type="button" class="btn-secondary" onclick="resetForm()">Isi Form Kembali</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
